@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two-Section Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f3f3f3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .calc-container {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        width: 280px;
+        text-align: center;
+      }
+
+      .display {
+        background: #222;
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 70px;
+      }
+
+      .upper {
+        font-size: 14px;
+        color: #aaa;
+        text-align: right;
+      }
+
+      .lower {
+        font-size: 24px;
+        text-align: right;
+      }
+
+      input[type="text"] {
+        width: 90%;
+        padding: 8px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        text-align: center;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      .button-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      button {
+        height: 40px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      .enter-btn {
+        width: 100%;
+        height: 45px;
+        background-color: #28a745;
+        font-size: 18px;
+      }
+
+      .enter-btn:hover {
+        background-color: #1f7a31;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calc-container">
+      <h1>Calculator</h1>
+      <div class="display">
+        <div class="upper" id="previous"></div>
+        <div class="lower" id="current"></div>
+      </div>
+
+      <input
+        type="text"
+        id="inputBox"
+        placeholder="Enter expression (e.g. 2 + 3)"
+      />
+
+      <div class="button-grid">
+        <button onclick="setOperator('+')">+</button>
+        <button onclick="setOperator('-')">−</button>
+        <button onclick="setOperator('*')">×</button>
+        <button onclick="setOperator('/')">÷</button>
+      </div>
+
+      <button class="enter-btn" onclick="calculate()">Enter</button>
+    </div>
+
+    <script>
+      let currentOperator = null;
+
+      function setOperator(op) {
+        currentOperator = op;
+        const inputBox = document.getElementById("inputBox");
+        if (!inputBox.value.includes(op)) {
+          inputBox.value += ` ${op} `;
+        }
+      }
+
+      function calculate() {
+        const input = document.getElementById("inputBox").value.trim();
+        const previous = document.getElementById("previous");
+        const current = document.getElementById("current");
+
+        if (input === "") {
+          current.textContent = "Enter values!";
+          return;
+        }
+
+        try {
+          previous.textContent = input; // move expression to upper half
+          const result = eval(input); // evaluate
+          current.textContent = result;
+        } catch (e) {
+          current.textContent = "Invalid Expression";
+        }
+
+        document.getElementById("inputBox").value = "";
+        currentOperator = null;
+      }
+
+      // Optional: Press Enter key to calculate
+      document
+        .getElementById("inputBox")
+        .addEventListener("keypress", function (event) {
+          if (event.key === "Enter") {
+            calculate();
+          }
+        });
+    </script>
+  </body>
+</html>
